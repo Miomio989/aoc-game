@@ -6,3 +6,12 @@ dev/textures/svg/*_rough.svg
 dev/textures/svg/*.png
 dev/render/_work/
 *.blend1
+
+# dev workspace
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.preview/
+_inspect/
