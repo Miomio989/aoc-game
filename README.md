@@ -1,7 +1,10 @@
 **Versions history and changelog:**
 
-v0.00.00.00.1: ...
-(Nothing yet; write here in English only when updating; do micro-updates within the same new version and push in small portions, updating the current version note along with it.)
+v0.00.00.00.1: Graphics foundation (work in progress, pushed in small portions).
+- Texture lab (`dev/textures`): 13 PBR materials authored as seeded SVG vector art (paths, bezier strokes, Voronoi cells, feTurbulence filters), rasterised with resvg, then processed in numpy/scipy (normal, AO, roughness/ORM, height, painterly grade). SVG masters are kept in `dev/textures/svg`.
+- Blender/Cycles sprite pipeline (`dev/render`): 2:1 isometric orthographic camera, one shared lighting rig, colour + shadow + team-colour mask passes.
+- Rigged Stone Age villager (`dev/models/villager.py`): idle / walk / work animations.
+- Previews for dev reference are in `visual-preview/`.
 
 ---
 

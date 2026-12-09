@@ -1,0 +1,6 @@
+# Dev-only graphics pipeline (NOT shipped with the game)
+# Python 3.11 is required for the `bpy` wheel.
+bpy==5.0.1
+numpy<2
+scipy
+pillow

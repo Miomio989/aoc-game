@@ -1,0 +1,7 @@
+{
+  "name": "aoc-dev-tools",
+  "private": true,
+  "description": "Dev-only tooling for the MBSE AoC graphics pipeline (vector rasteriser).",
+  "type": "module",
+  "dependencies": { "@resvg/resvg-js": "^2.6.2" }
+}

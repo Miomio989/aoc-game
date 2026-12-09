@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.pyc
+dev/textures/svg/*_height.svg
+dev/textures/svg/*_rough.svg
+dev/textures/svg/*.png
+dev/render/_work/
+*.blend1
