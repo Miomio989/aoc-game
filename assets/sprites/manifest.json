@@ -1,4 +1,5 @@
 {
+ "version": 2,
  "tile": {
   "w": 96,
   "h": 48
@@ -14,43 +15,28 @@
   "E",
   "SE"
  ],
- "light": "sun from upper-right (north, 52deg elevation); shadows baked in separate *_shadow sheets (opacity 0.55)",
+ "light": "'Ashen Dusk' rig: low cold-amber key (40deg, north/upper-right), dim slate sky, cold fill, cyan rim; shadows in separate *_shadow sheets (opacity 0.6)",
  "team_color": "*_mask sheets: 255 = player-colour pixels (Blue player baked into colour sheets)",
  "sprites": {
-  "villager": {
+  "barracks": {
    "frame": [
-    112,
-    112
+    352,
+    288
    ],
    "anchor": [
-    56,
-    82
+    176,
+    176
    ],
-   "directions": 8,
-   "anims": {
-    "idle": {
-     "frames": 8,
-     "sheet": "villager_idle.png",
-     "shadow": "villager_idle_shadow.png",
-     "mask": "villager_idle_mask.png",
-     "fps": 5
-    },
-    "walk": {
-     "frames": 12,
-     "sheet": "villager_walk.png",
-     "shadow": "villager_walk_shadow.png",
-     "mask": "villager_walk_mask.png",
-     "fps": 14
-    },
-    "work": {
-     "frames": 10,
-     "sheet": "villager_work.png",
-     "shadow": "villager_work_shadow.png",
-     "mask": "villager_work_mask.png",
-     "fps": 10
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "barracks": {
+     "frames": 1,
+     "sheet": "barracks_static.png",
+     "shadow": "barracks_static_shadow.png",
+     "mask": "barracks_static_mask.png"
     }
-   },
-   "variants": {}
+   }
   },
   "bush": {
    "frame": [
@@ -78,7 +64,136 @@
     }
    }
   },
-  "hut": {
+  "canoe": {
+   "frame": [
+    160,
+    128
+   ],
+   "anchor": [
+    80,
+    78
+   ],
+   "directions": 8,
+   "anims": {
+    "idle": {
+     "frames": 1,
+     "sheet": "canoe_idle.png",
+     "shadow": "canoe_idle_shadow.png",
+     "mask": "canoe_idle_mask.png",
+     "fps": 4
+    }
+   },
+   "variants": {}
+  },
+  "clubman": {
+   "frame": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    96
+   ],
+   "directions": 8,
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "sheet": "clubman_idle.png",
+     "shadow": "clubman_idle_shadow.png",
+     "mask": "clubman_idle_mask.png",
+     "fps": 4
+    },
+    "walk": {
+     "frames": 8,
+     "sheet": "clubman_walk.png",
+     "shadow": "clubman_walk_shadow.png",
+     "mask": "clubman_walk_mask.png",
+     "fps": 12
+    },
+    "attack": {
+     "frames": 8,
+     "sheet": "clubman_attack.png",
+     "shadow": "clubman_attack_shadow.png",
+     "mask": "clubman_attack_mask.png",
+     "fps": 10
+    }
+   },
+   "variants": {}
+  },
+  "cypress": {
+   "frame": [
+    128,
+    224
+   ],
+   "anchor": [
+    64,
+    184
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "cypress": {
+     "frames": 1,
+     "sheet": "cypress_static.png",
+     "shadow": "cypress_static_shadow.png",
+     "mask": "cypress_static_mask.png"
+    }
+   }
+  },
+  "deadtree": {
+   "frame": [
+    192,
+    192
+   ],
+   "anchor": [
+    96,
+    150
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "deadtree": {
+     "frames": 1,
+     "sheet": "deadtree_static.png",
+     "shadow": "deadtree_static_shadow.png",
+     "mask": "deadtree_static_mask.png"
+    }
+   }
+  },
+  "dock": {
+   "frame": [
+    288,
+    256
+   ],
+   "anchor": [
+    144,
+    120
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "dock": {
+     "frames": 1,
+     "sheet": "dock_static.png",
+     "shadow": "dock_static_shadow.png",
+     "mask": "dock_static_mask.png"
+    }
+   }
+  },
+  "forager": {
+   "frame": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    96
+   ],
+   "directions": 8,
+   "anims": {},
+   "variants": {}
+  },
+  "goldmine": {
    "frame": [
     128,
     112
@@ -90,11 +205,97 @@
    "directions": 1,
    "anims": {},
    "variants": {
-    "hut": {
+    "goldmine": {
      "frames": 1,
-     "sheet": "hut_static.png",
-     "shadow": "hut_static_shadow.png",
-     "mask": "hut_static_mask.png"
+     "sheet": "goldmine_static.png",
+     "shadow": "goldmine_static_shadow.png",
+     "mask": "goldmine_static_mask.png"
+    }
+   }
+  },
+  "granary": {
+   "frame": [
+    288,
+    240
+   ],
+   "anchor": [
+    144,
+    150
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "granary": {
+     "frames": 1,
+     "sheet": "granary_static.png",
+     "shadow": "granary_static_shadow.png",
+     "mask": "granary_static_mask.png"
+    }
+   }
+  },
+  "house": {
+   "frame": [
+    192,
+    176
+   ],
+   "anchor": [
+    96,
+    118
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "house": {
+     "frames": 1,
+     "sheet": "house_static.png",
+     "shadow": "house_static_shadow.png",
+     "mask": "house_static_mask.png"
+    }
+   }
+  },
+  "oak": {
+   "frame": [
+    256,
+    224
+   ],
+   "anchor": [
+    128,
+    176
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "oak": {
+     "frames": 1,
+     "sheet": "oak_static.png",
+     "shadow": "oak_static_shadow.png",
+     "mask": "oak_static_mask.png"
+    },
+    "oak_v1": {
+     "frames": 1,
+     "sheet": "oak_v1_static.png",
+     "shadow": "oak_v1_static_shadow.png",
+     "mask": "oak_v1_static_mask.png"
+    }
+   }
+  },
+  "olive": {
+   "frame": [
+    192,
+    176
+   ],
+   "anchor": [
+    96,
+    138
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "olive": {
+     "frames": 1,
+     "sheet": "olive_static.png",
+     "shadow": "olive_static_shadow.png",
+     "mask": "olive_static_mask.png"
     }
    }
   },
@@ -130,6 +331,52 @@
     }
    }
   },
+  "pine": {
+   "frame": [
+    192,
+    256
+   ],
+   "anchor": [
+    96,
+    204
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "pine": {
+     "frames": 1,
+     "sheet": "pine_static.png",
+     "shadow": "pine_static_shadow.png",
+     "mask": "pine_static_mask.png"
+    },
+    "pine_v1": {
+     "frames": 1,
+     "sheet": "pine_v1_static.png",
+     "shadow": "pine_v1_static_shadow.png",
+     "mask": "pine_v1_static_mask.png"
+    }
+   }
+  },
+  "reeds": {
+   "frame": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    70
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "reeds": {
+     "frames": 1,
+     "sheet": "reeds_static.png",
+     "shadow": "reeds_static_shadow.png",
+     "mask": "reeds_static_mask.png"
+    }
+   }
+  },
   "rocks": {
    "frame": [
     128,
@@ -162,14 +409,74 @@
     }
    }
   },
-  "towncenter": {
+  "stonemine": {
    "frame": [
-    320,
-    288
+    128,
+    112
    ],
    "anchor": [
-    160,
-    190
+    64,
+    78
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "stonemine": {
+     "frames": 1,
+     "sheet": "stonemine_static.png",
+     "shadow": "stonemine_static_shadow.png",
+     "mask": "stonemine_static_mask.png"
+    }
+   }
+  },
+  "storagepit": {
+   "frame": [
+    288,
+    224
+   ],
+   "anchor": [
+    144,
+    140
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "storagepit": {
+     "frames": 1,
+     "sheet": "storagepit_static.png",
+     "shadow": "storagepit_static_shadow.png",
+     "mask": "storagepit_static_mask.png"
+    }
+   }
+  },
+  "stump": {
+   "frame": [
+    64,
+    64
+   ],
+   "anchor": [
+    32,
+    42
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "stump": {
+     "frames": 1,
+     "sheet": "stump_static.png",
+     "shadow": "stump_static_shadow.png",
+     "mask": "stump_static_mask.png"
+    }
+   }
+  },
+  "towncenter": {
+   "frame": [
+    448,
+    384
+   ],
+   "anchor": [
+    224,
+    232
    ],
    "directions": 1,
    "anims": {},
@@ -181,6 +488,34 @@
      "mask": "towncenter_static_mask.png"
     }
    }
+  },
+  "villager": {
+   "frame": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    96
+   ],
+   "directions": 8,
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "sheet": "villager_idle.png",
+     "shadow": "villager_idle_shadow.png",
+     "mask": "villager_idle_mask.png",
+     "fps": 4
+    },
+    "walk": {
+     "frames": 8,
+     "sheet": "villager_walk.png",
+     "shadow": "villager_walk_shadow.png",
+     "mask": "villager_walk_mask.png",
+     "fps": 12
+    }
+   },
+   "variants": {}
   }
  }
 }

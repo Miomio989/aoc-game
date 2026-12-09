@@ -6,19 +6,47 @@
  "grass": {
   "sheet": "grass.png",
   "variants": 16,
-  "layout": "4x4 block"
+  "layout": "4x4 block (variant = (i%4) + 4*(j%4))"
  },
  "sand": {
   "sheet": "sand.png",
   "variants": 16,
   "layout": "4x4 block"
  },
+ "dirt": {
+  "sheet": "dirt.png",
+  "variants": 16,
+  "layout": "4x4 block"
+ },
  "water": {
-  "sheet": "water.png",
+  "levels": [
+   "water_deep.png",
+   "water_mid.png",
+   "water_shallow.png"
+  ],
   "frames": 8,
   "variants": 16,
   "fps": 6,
-  "layout": "columns = frames, rows = variants"
+  "layout": "columns = frames, rows = variants",
+  "rule": "level = 2 if distance to land <= 2 tiles, 1 if <= 6, else 0"
  },
- "note": "Coast/transition tiles are not part of this graphics pass."
+ "foam": {
+  "sheet": "foam.png",
+  "frames": 4,
+  "fps": 3,
+  "masks": 20,
+  "layout": "rows = mask, columns = frames",
+  "use": "on water tiles touching land"
+ },
+ "wet": {
+  "sheet": "wet.png",
+  "masks": 20,
+  "use": "on sand tiles touching water"
+ },
+ "fringe": {
+  "sheet": "fringe.png",
+  "masks": 20,
+  "use": "on sand tiles touching grass"
+ },
+ "mask_bits": "bit0 +x(lower-right) bit1 -x(upper-left) bit2 +y(upper-right) bit3 -y(lower-left); 16..19 diagonal-only corners E,N,W,S"
 }

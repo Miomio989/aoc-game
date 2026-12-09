@@ -9,6 +9,16 @@ v0.00.00.00.1: Graphics foundation (graphics only, no game mechanics yet).
 - Dev previews are in `visual-preview/` (texture sheets, 3D hero shots, sprite sheets, terrain, `scene_mock_start.png` = composite mock of the start island built from the packed assets).
 - Known gaps / next: facial detail and hair of the villager, more unit/animal sprites, coast transitions, building construction stages.
 
+v0.00.00.00.2: Art direction v2 - dark "Ashen Dusk" look, production-style models, full Stone Age asset set, large map (graphics only, no game mechanics).
+- Look: new shared lighting rig (low cold-amber key, slate sky, cold fill, cyan rim light) and a restrained cinematic grade (split-toned, soft dark edges) for sprites and terrain; darker, desaturated ground, cold sea, braziers/fires as the only warm accents.
+- Humans (`dev/models/human.py`): replaced the sphere-and-cylinder puppet by ONE continuous anatomical body mesh per character (Skin modifier + subdivision, muscle masses, hands, feet), volume-aware skin weights on a 16-bone armature (no detached limbs), face detail, strand hair/beard, fur/cloth garments that follow the thighs. 7 sets x 8 directions: villager (bare-handed, club attack), builder (maul), lumberjack (flint axe), forager (reed basket), hunter (spear, pelt), fisher (leister, fish), clubman (infantry). Each has idle (4), walk (8) and an action animation (8).
+- Flora/resources (`dev/models/nature.py`): oak, aleppo pine, olive, cypress, dead tree, stump, reeds, stone mine, gold mine (+ re-rendered palms, boulders, berry bushes).
+- Buildings (`dev/models/buildings.py`): Town Center (4x4, rebuilt), House, Granary, Storage Pit, Barracks, Dock (3x3), dugout fishing canoe (8 directions).
+- Terrain (`dev/terrain/make_terrain.py`): grass / sand / dirt, 3 water depth levels, animated shoreline foam, wet-sand and grass-fringe transition overlays (coast tiles done).
+- Map (`dev/terrain/make_map.py`): hard-coded 240x240 "Lone Island" (open sea, ~30-tile island in the middle) with start base, resources and units -> `assets/maps/lone_island.json` + minimap.
+- Tooling: metadata-driven packer, `preview_anim.py` contact sheets, `compose_map_preview.py`, `export_web.py` + `dev/webview` (browser viewer with gallery). Previews in `visual-preview/` (`scene_mock_start.png`, `anim/`, `sprites/`, `terrain/`).
+- Known gaps / next: construction stages, animals, death animations, wall/gate pieces, Bronze-age sets, gameplay.
+
 ---
 
 [The work guidelines are crucial; study them thoroughly before even considering starting any work or project-related reasoning.] **[工作指南至關重要；在考慮開始任何工作或專案相關推理之前，請先徹底研讀。]**
