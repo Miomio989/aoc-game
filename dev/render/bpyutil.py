@@ -21,9 +21,12 @@ DIRS = ['S', 'SW', 'W', 'NW', 'N', 'NE', 'E', 'SE']   # clockwise on screen, sta
 DIR_YAW = [math.radians(45 - 45 * k) for k in range(8)]  # model faces -Y at yaw 0; yaw 45deg = facing the camera
 
 # ------------------------------------------------------------------ scene
+MOOD = dict(sky=(.30, .39, .52, 1), sky_k=.62, sun=(1.0, .80, .60), sun_k=3.3, sun_el=40,
+            bounce=(.62, .50, .38), bounce_k=.45, fill=(.40, .58, .82), fill_k=.55, rim=(.55, .78, 1.0), rim_k=1.3)
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for m in list(bpy.data.materials): bpy.data.materials.remove(m)
+    _cache.clear(); _mm.clear()
 
 def setup_scene(fw, fh, anchor, samples=28):
     sc = bpy.context.scene
@@ -48,20 +51,21 @@ def setup_scene(fw, fh, anchor, samples=28):
     up = R.to_3x3() @ Vector((0, 1, 0))
     target = up * ((anchor[1] - fh / 2) / PX_PER_UNIT) + (R.to_3x3() @ Vector((1, 0, 0))) * ((fw / 2 - anchor[0]) / PX_PER_UNIT)
     cam.rotation_euler = CAM_ROT; cam.location = target + R.to_3x3() @ Vector((0, 0, 40))
-    # world: soft sky dome (uniform ambient like the pre-rendered AoE look)
+    # ---- MBSE "Ashen Dusk" rig (v2): dark, serious, Brood-War-like mood -> low overcast sun, cold ambient, rim light.
+    #      Still ONE shared rig for every sprite (uniform lighting); shadows fall to the lower left.
     w = bpy.data.worlds.new('W'); sc.world = w
     try: w.use_nodes = True
     except Exception: pass
     bg = w.node_tree.nodes['Background']
-    bg.inputs['Color'].default_value = (.80, .86, 1.0, 1); bg.inputs['Strength'].default_value = .85
-    # sun: from the upper right / north, shadows toward screen lower-left
-    sd = bpy.data.lights.new('sun', 'SUN'); sd.energy = 4.2; sd.angle = math.radians(1.5); sd.color = (1, .93, .80)
-    sun = bpy.data.objects.new('sun', sd); sun.rotation_euler = (math.radians(52 - 90), 0, 0); sc.collection.objects.link(sun)
-    # warm ground bounce from below the horizon + cool fill from screen-left
-    bd = bpy.data.lights.new('bounce', 'SUN'); bd.energy = .9; bd.angle = math.radians(40); bd.color = (1, .75, .5)
+    bg.inputs['Color'].default_value = MOOD['sky']; bg.inputs['Strength'].default_value = MOOD['sky_k']
+    sd = bpy.data.lights.new('sun', 'SUN'); sd.energy = MOOD['sun_k']; sd.angle = math.radians(3.5); sd.color = MOOD['sun']
+    sun = bpy.data.objects.new('sun', sd); sun.rotation_euler = (math.radians(MOOD['sun_el'] - 90), 0, 0); sc.collection.objects.link(sun)
+    bd = bpy.data.lights.new('bounce', 'SUN'); bd.energy = MOOD['bounce_k']; bd.angle = math.radians(40); bd.color = MOOD['bounce']
     b = bpy.data.objects.new('bounce', bd); b.rotation_euler = (math.radians(150), 0, 0); sc.collection.objects.link(b)
-    fd = bpy.data.lights.new('fill', 'SUN'); fd.energy = .7; fd.angle = math.radians(30); fd.color = (.75, .85, 1)
+    fd = bpy.data.lights.new('fill', 'SUN'); fd.energy = MOOD['fill_k']; fd.angle = math.radians(30); fd.color = MOOD['fill']
     f = bpy.data.objects.new('fill', fd); f.rotation_euler = (math.radians(55), 0, math.radians(-60)); sc.collection.objects.link(f)
+    rd = bpy.data.lights.new('rim', 'SUN'); rd.energy = MOOD['rim_k']; rd.angle = math.radians(8); rd.color = MOOD['rim']   # cold back/rim light
+    r = bpy.data.objects.new('rim', rd); r.rotation_euler = (math.radians(118), 0, math.radians(150)); sc.collection.objects.link(r)
     # ground / shadow catcher
     bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=60)
     me = bpy.data.meshes.new('ground'); bm.to_mesh(me); bm.free()
@@ -251,7 +255,7 @@ def render(path, mode, yaw_root=None, yaw=0.0):
         g.visible_camera = False; g.is_shadow_catcher = False; cy.samples = int(sc.get('spr_samples', 28)); cy.use_denoising = True
         for o in meshes: o.visible_camera = True
     elif mode == 'shadow':
-        g.visible_camera = True; g.is_shadow_catcher = True; cy.samples = 24; cy.use_denoising = True
+        g.visible_camera = True; g.is_shadow_catcher = True; cy.samples = 8; cy.use_denoising = False; cy.use_adaptive_sampling = False
         for o in meshes: o.visible_camera = False
     elif mode == 'mask':
         g.visible_camera = False; g.is_shadow_catcher = False; cy.samples = 6; cy.use_denoising = False

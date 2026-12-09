@@ -34,6 +34,8 @@ sc['spr_samples'] = a.samples if not a.hero else max(a.samples, 48)
 name = A.name + ('_v%d' % a.variant if a.variant else '')
 outdir = os.path.join(a.out, name); os.makedirs(outdir, exist_ok=True)
 t0 = time.time()
+import json
+json.dump(dict(name=name, base=A.name, canvas=list(A.canvas), anchor=list(A.anchor), dirs=A.dirs, anims={k: v[0] for k, v in A.anims.items()}), open(os.path.join(outdir, 'meta.json'), 'w'))
 
 if a.save_blend:
     bd = os.path.abspath(os.path.join(HERE, '..', 'models', 'blend')); os.makedirs(bd, exist_ok=True)
