@@ -38,6 +38,41 @@
     }
    }
   },
+  "builder": {
+   "frame": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    96
+   ],
+   "directions": 8,
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "sheet": "builder_idle.png",
+     "shadow": "builder_idle_shadow.png",
+     "mask": "builder_idle_mask.png",
+     "fps": 4
+    },
+    "walk": {
+     "frames": 8,
+     "sheet": "builder_walk.png",
+     "shadow": "builder_walk_shadow.png",
+     "mask": "builder_walk_mask.png",
+     "fps": 12
+    },
+    "build": {
+     "frames": 8,
+     "sheet": "builder_build.png",
+     "shadow": "builder_build_shadow.png",
+     "mask": "builder_build_mask.png",
+     "fps": 8
+    }
+   },
+   "variants": {}
+  },
   "bush": {
    "frame": [
     96,
@@ -180,6 +215,41 @@
     }
    }
   },
+  "fisher": {
+   "frame": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    96
+   ],
+   "directions": 8,
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "sheet": "fisher_idle.png",
+     "shadow": "fisher_idle_shadow.png",
+     "mask": "fisher_idle_mask.png",
+     "fps": 4
+    },
+    "walk": {
+     "frames": 8,
+     "sheet": "fisher_walk.png",
+     "shadow": "fisher_walk_shadow.png",
+     "mask": "fisher_walk_mask.png",
+     "fps": 12
+    },
+    "fish": {
+     "frames": 8,
+     "sheet": "fisher_fish.png",
+     "shadow": "fisher_fish_shadow.png",
+     "mask": "fisher_fish_mask.png",
+     "fps": 8
+    }
+   },
+   "variants": {}
+  },
   "forager": {
    "frame": [
     128,
@@ -190,7 +260,29 @@
     96
    ],
    "directions": 8,
-   "anims": {},
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "sheet": "forager_idle.png",
+     "shadow": "forager_idle_shadow.png",
+     "mask": "forager_idle_mask.png",
+     "fps": 4
+    },
+    "walk": {
+     "frames": 8,
+     "sheet": "forager_walk.png",
+     "shadow": "forager_walk_shadow.png",
+     "mask": "forager_walk_mask.png",
+     "fps": 12
+    },
+    "gather": {
+     "frames": 8,
+     "sheet": "forager_gather.png",
+     "shadow": "forager_gather_shadow.png",
+     "mask": "forager_gather_mask.png",
+     "fps": 7
+    }
+   },
    "variants": {}
   },
   "goldmine": {
@@ -252,6 +344,76 @@
      "mask": "house_static_mask.png"
     }
    }
+  },
+  "hunter": {
+   "frame": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    96
+   ],
+   "directions": 8,
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "sheet": "hunter_idle.png",
+     "shadow": "hunter_idle_shadow.png",
+     "mask": "hunter_idle_mask.png",
+     "fps": 4
+    },
+    "walk": {
+     "frames": 8,
+     "sheet": "hunter_walk.png",
+     "shadow": "hunter_walk_shadow.png",
+     "mask": "hunter_walk_mask.png",
+     "fps": 12
+    },
+    "hunt": {
+     "frames": 8,
+     "sheet": "hunter_hunt.png",
+     "shadow": "hunter_hunt_shadow.png",
+     "mask": "hunter_hunt_mask.png",
+     "fps": 9
+    }
+   },
+   "variants": {}
+  },
+  "lumberjack": {
+   "frame": [
+    128,
+    128
+   ],
+   "anchor": [
+    64,
+    96
+   ],
+   "directions": 8,
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "sheet": "lumberjack_idle.png",
+     "shadow": "lumberjack_idle_shadow.png",
+     "mask": "lumberjack_idle_mask.png",
+     "fps": 4
+    },
+    "walk": {
+     "frames": 8,
+     "sheet": "lumberjack_walk.png",
+     "shadow": "lumberjack_walk_shadow.png",
+     "mask": "lumberjack_walk_mask.png",
+     "fps": 12
+    },
+    "chop": {
+     "frames": 8,
+     "sheet": "lumberjack_chop.png",
+     "shadow": "lumberjack_chop_shadow.png",
+     "mask": "lumberjack_chop_mask.png",
+     "fps": 8
+    }
+   },
+   "variants": {}
   },
   "oak": {
    "frame": [
@@ -513,6 +675,13 @@
      "shadow": "villager_walk_shadow.png",
      "mask": "villager_walk_mask.png",
      "fps": 12
+    },
+    "attack": {
+     "frames": 8,
+     "sheet": "villager_attack.png",
+     "shadow": "villager_attack_shadow.png",
+     "mask": "villager_attack_mask.png",
+     "fps": 10
     }
    },
    "variants": {}
