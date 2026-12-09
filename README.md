@@ -17,3 +17,15 @@ MBSE 的品質標準很高：產品始終具有最終化且可直接投入生產
 - 內容指南：R18+（在需要時可展示寫實暴力；但仍然沒有全裸，也沒有以粗俗／色情方式展示的明確裸體）。沒有政治審查：把它想成是為台灣市場製作的遊戲，內容規範極少且法律寬容；必要的內容變更留待之後準備在中國大陸發行時再處理。
 - 從 MBSE 遊戲設計風格的視角進行持續、反覆的推理與規劃：在做任何事情之前大量思考，這樣當進行工作時，你是在以最佳方式去做。在規劃階段，你可以使用中文而非英文進行推理，以便在這個特定文化空間內更有效率地執行任務，也因為中文符號比 token 化的英文包含更多語義。
 - 品質意識。持續且反覆的品質檢查，重做任何與每一個看起來平庸的部分。不簡化，不走捷徑：絕不將任務視為可以削減預算的事情。始終選擇有效率且最好的，而非「快速」或「便宜」或「簡單」。你的預算非常高且實際上無限，唯一重要的指標是「品質」與「低品質」。記住你在每一個可能部分中的標準都維持在企業級開發工作室，而非獨立製作，也非業餘。
+
+**Studio portfolio:**
+
+Study the examples from ./reference/meta.zip - those are older project by MBSE, showing the preferred approach in the graphics, the assets, the spritework, the scenery, stylization, colors, lighting, shading, etc., etc. Keep up to the MBSE best standards and advance them further. All your creativity stays within the established distinctive MBSE meta framework.
+
+**Current project:**
+A 2D real-time strategy game inspired by Age of Empires and Age of Empires II. It is implemented in PyGame (Python 3.10.0), with maximum size of 300 megabytes allowed for the game folder; the target resolution is 1366x768. It has isometric graphics, with use of 2D sprites rendered from 3D base (same as it were implemented for AoE/AoE2 grapihcs); the 3D models are stored as dev resources, and aren't included anywhere in the game itself.
+
+The images from ./refs/aoc-ingame.rar are showing the ingame graphics; follow the design and the principles of visual assets based on those mock-up references. The ./refs/past-project.zip has the references for the overall approach to the visual design of the game, assets etc., stick to it while working on this game.
+
+The current implementation is minimal and includes only the basics: Stone age only, Greeks civ (generic stone age graphics set, no distinctive cultural elements/architecture for Stone age), no enemy players (Blue player only), just one map (a small island). Everything else is following the example set by AoE games.
+The next version shall include just the very basic parts: the graphics (sprites rendered with uniform lighting as per reference examples), the hard-coded map of smallest size based on the start.png mock-up, the units (no features yet, walking and controls aren't implemented yet, no pathfinding yet). 
