@@ -1,11 +1,13 @@
 **Versions history and changelog:**
 
-v0.00.00.00.1: Graphics foundation (work in progress, pushed in small portions).
-- Texture lab (`dev/textures`): 13 PBR materials authored as seeded SVG vector art (paths, bezier strokes, Voronoi cells, feTurbulence filters), rasterised with resvg, then processed in numpy/scipy (normal, AO, roughness/ORM, height, painterly grade). SVG masters are kept in `dev/textures/svg`, PBR sets in `dev/textures/pbr`.
-- Blender/Cycles sprite pipeline (`dev/render`): 2:1 isometric orthographic camera (96x48 tile), one shared lighting rig (sun upper-right, shadows to the lower left), separate colour / shadow / team-colour mask passes, packed into spritesheets (`assets/sprites`, `manifest.json`).
-- Rigged Stone Age villager (`dev/models/villager.py`): 8 directions, idle (8 f) / walk (12 f) / work (10 f) spritesheets, Blue player colours baked + player-colour mask.
-- Terrain tiles (`dev/terrain`, `assets/terrain`): lit grass and sand (16 variants each), animated water (8 frames x 16 variants).
-- Previews for dev reference are in `visual-preview/`.
+v0.00.00.00.1: Graphics foundation (graphics only, no game mechanics yet).
+- Texture lab (`dev/textures`): 13 PBR materials authored as seeded SVG vector art (paths, bezier strokes, Voronoi cells, feTurbulence filters), rasterised with resvg, then processed in numpy/scipy (normal, AO, roughness/ORM, height, painterly grade). SVG masters in `dev/textures/svg`, PBR sets (albedo/normal/ORM/height) in `dev/textures/pbr`.
+- Blender/Cycles sprite pipeline (`dev/render`): 2:1 isometric orthographic camera (96x48 tile), one shared lighting rig (sun from the upper right, shadows fall to the lower left), separate colour / shadow / team-colour mask passes, packed into spritesheets (`assets/sprites`, described by `manifest.json`).
+- Rigged Stone Age villager (`dev/models/villager.py`): 8 directions, idle (8 frames), walk (12) and work (10) spritesheets; Blue player colours baked in, player-colour mask provided.
+- Props and buildings (`dev/models/props.py`): palm (3 variants), rock piles (3), berry bush (2), mud hut, Stone Age Town Center (tusk arches, blue stones, hearth, banner). `.blend` sources in `dev/models/blend`.
+- Terrain tiles (`dev/terrain`, `assets/terrain`): lit grass and sand (16 variants each), animated water (8 frames x 16 variants). Coast/transition tiles are still missing.
+- Dev previews are in `visual-preview/` (texture sheets, 3D hero shots, sprite sheets, terrain, `scene_mock_start.png` = composite mock of the start island built from the packed assets).
+- Known gaps / next: facial detail and hair of the villager, more unit/animal sprites, coast transitions, building construction stages.
 
 ---
 

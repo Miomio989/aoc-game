@@ -51,6 +51,136 @@
     }
    },
    "variants": {}
+  },
+  "bush": {
+   "frame": [
+    96,
+    96
+   ],
+   "anchor": [
+    48,
+    64
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "bush": {
+     "frames": 1,
+     "sheet": "bush_static.png",
+     "shadow": "bush_static_shadow.png",
+     "mask": "bush_static_mask.png"
+    },
+    "bush_v1": {
+     "frames": 1,
+     "sheet": "bush_v1_static.png",
+     "shadow": "bush_v1_static_shadow.png",
+     "mask": "bush_v1_static_mask.png"
+    }
+   }
+  },
+  "hut": {
+   "frame": [
+    128,
+    112
+   ],
+   "anchor": [
+    64,
+    78
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "hut": {
+     "frames": 1,
+     "sheet": "hut_static.png",
+     "shadow": "hut_static_shadow.png",
+     "mask": "hut_static_mask.png"
+    }
+   }
+  },
+  "palm": {
+   "frame": [
+    224,
+    192
+   ],
+   "anchor": [
+    128,
+    150
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "palm": {
+     "frames": 1,
+     "sheet": "palm_static.png",
+     "shadow": "palm_static_shadow.png",
+     "mask": "palm_static_mask.png"
+    },
+    "palm_v1": {
+     "frames": 1,
+     "sheet": "palm_v1_static.png",
+     "shadow": "palm_v1_static_shadow.png",
+     "mask": "palm_v1_static_mask.png"
+    },
+    "palm_v2": {
+     "frames": 1,
+     "sheet": "palm_v2_static.png",
+     "shadow": "palm_v2_static_shadow.png",
+     "mask": "palm_v2_static_mask.png"
+    }
+   }
+  },
+  "rocks": {
+   "frame": [
+    128,
+    112
+   ],
+   "anchor": [
+    64,
+    80
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "rocks": {
+     "frames": 1,
+     "sheet": "rocks_static.png",
+     "shadow": "rocks_static_shadow.png",
+     "mask": "rocks_static_mask.png"
+    },
+    "rocks_v1": {
+     "frames": 1,
+     "sheet": "rocks_v1_static.png",
+     "shadow": "rocks_v1_static_shadow.png",
+     "mask": "rocks_v1_static_mask.png"
+    },
+    "rocks_v2": {
+     "frames": 1,
+     "sheet": "rocks_v2_static.png",
+     "shadow": "rocks_v2_static_shadow.png",
+     "mask": "rocks_v2_static_mask.png"
+    }
+   }
+  },
+  "towncenter": {
+   "frame": [
+    320,
+    288
+   ],
+   "anchor": [
+    160,
+    190
+   ],
+   "directions": 1,
+   "anims": {},
+   "variants": {
+    "towncenter": {
+     "frames": 1,
+     "sheet": "towncenter_static.png",
+     "shadow": "towncenter_static_shadow.png",
+     "mask": "towncenter_static_mask.png"
+    }
+   }
   }
  }
 }

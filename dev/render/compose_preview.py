@@ -76,7 +76,7 @@ def main():
         cr = lambda n: img(n).crop((ff * size[0], dd * size[1], (ff + 1) * size[0], (dd + 1) * size[1])).convert('RGBA')
         layers.append((pos, cr(info['shadow']), cr(info['sheet'])))
     black = Image.new('RGB', (W, H))
-    for pos, sh, _ in layers: canvas.paste(black, pos, sh.getchannel('A'))   # all shadows first (ground layer)
+    for pos, sh, _ in layers: canvas.paste((0, 0, 0), pos, sh.getchannel('A'))   # all shadows first (ground layer)
     for pos, _, col in layers: canvas.paste(col.convert('RGB'), pos, col.getchannel('A'))
     out = os.path.join(REPO, 'visual-preview', 'scene_mock_start.png'); canvas.save(out); print('saved', out)
 
