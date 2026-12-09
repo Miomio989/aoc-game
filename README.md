@@ -1,13 +1,5 @@
 **Versions history and changelog:**
 
-v0.00.00.00.1: Graphics foundation (graphics only, no game mechanics yet).
-- Texture lab (`dev/textures`): 13 PBR materials authored as seeded SVG vector art (paths, bezier strokes, Voronoi cells, feTurbulence filters), rasterised with resvg, then processed in numpy/scipy (normal, AO, roughness/ORM, height, painterly grade). SVG masters in `dev/textures/svg`, PBR sets (albedo/normal/ORM/height) in `dev/textures/pbr`.
-- Blender/Cycles sprite pipeline (`dev/render`): 2:1 isometric orthographic camera (96x48 tile), one shared lighting rig (sun from the upper right, shadows fall to the lower left), separate colour / shadow / team-colour mask passes, packed into spritesheets (`assets/sprites`, described by `manifest.json`).
-- Rigged Stone Age villager (`dev/models/villager.py`): 8 directions, idle (8 frames), walk (12) and work (10) spritesheets; Blue player colours baked in, player-colour mask provided.
-- Props and buildings (`dev/models/props.py`): palm (3 variants), rock piles (3), berry bush (2), mud hut, Stone Age Town Center (tusk arches, blue stones, hearth, banner). `.blend` sources in `dev/models/blend`.
-- Terrain tiles (`dev/terrain`, `assets/terrain`): lit grass and sand (16 variants each), animated water (8 frames x 16 variants). Coast/transition tiles are still missing.
-- Dev previews are in `visual-preview/` (texture sheets, 3D hero shots, sprite sheets, terrain, `scene_mock_start.png` = composite mock of the start island built from the packed assets).
-- Known gaps / next: facial detail and hair of the villager, more unit/animal sprites, coast transitions, building construction stages.
 
 v0.00.00.00.2: Art direction v2 - dark "Ashen Dusk" look, production-style models, full Stone Age asset set, large map (graphics only, no game mechanics).
 - Look: new shared lighting rig (low cold-amber key, slate sky, cold fill, cyan rim light) and a restrained cinematic grade (split-toned, soft dark edges) for sprites and terrain; darker, desaturated ground, cold sea, braziers/fires as the only warm accents.
@@ -18,6 +10,16 @@ v0.00.00.00.2: Art direction v2 - dark "Ashen Dusk" look, production-style model
 - Map (`dev/terrain/make_map.py`): hard-coded 240x240 "Lone Island" (open sea, ~30-tile island in the middle) with start base, resources and units -> `assets/maps/lone_island.json` + minimap.
 - Tooling: metadata-driven packer, `preview_anim.py` contact sheets, `compose_map_preview.py`, `export_web.py` + `dev/webview` (browser viewer with gallery). Previews in `visual-preview/` (`scene_mock_start.png`, `anim/`, `sprites/`, `terrain/`).
 - Known gaps / next: construction stages, animals, death animations, wall/gate pieces, Bronze-age sets, gameplay.
+
+
+v0.00.00.00.1: Graphics foundation (graphics only, no game mechanics yet).
+- Texture lab (`dev/textures`): 13 PBR materials authored as seeded SVG vector art (paths, bezier strokes, Voronoi cells, feTurbulence filters), rasterised with resvg, then processed in numpy/scipy (normal, AO, roughness/ORM, height, painterly grade). SVG masters in `dev/textures/svg`, PBR sets (albedo/normal/ORM/height) in `dev/textures/pbr`.
+- Blender/Cycles sprite pipeline (`dev/render`): 2:1 isometric orthographic camera (96x48 tile), one shared lighting rig (sun from the upper right, shadows fall to the lower left), separate colour / shadow / team-colour mask passes, packed into spritesheets (`assets/sprites`, described by `manifest.json`).
+- Rigged Stone Age villager (`dev/models/villager.py`): 8 directions, idle (8 frames), walk (12) and work (10) spritesheets; Blue player colours baked in, player-colour mask provided.
+- Props and buildings (`dev/models/props.py`): palm (3 variants), rock piles (3), berry bush (2), mud hut, Stone Age Town Center (tusk arches, blue stones, hearth, banner). `.blend` sources in `dev/models/blend`.
+- Terrain tiles (`dev/terrain`, `assets/terrain`): lit grass and sand (16 variants each), animated water (8 frames x 16 variants). Coast/transition tiles are still missing.
+- Dev previews are in `visual-preview/` (texture sheets, 3D hero shots, sprite sheets, terrain, `scene_mock_start.png` = composite mock of the start island built from the packed assets).
+- Known gaps / next: facial detail and hair of the villager, more unit/animal sprites, coast transitions, building construction stages.
 
 ---
 
@@ -39,7 +41,7 @@ MBSE 的品質標準很高：產品始終具有最終化且可直接投入生產
 Study the examples from ./reference/meta.zip - those are older project by MBSE, showing the preferred approach in the graphics, the assets, the spritework, the scenery, stylization, colors, lighting, shading, etc., etc. Keep up to the MBSE best standards and advance them further. All your creativity stays within the established distinctive MBSE meta framework.
 
 **Current project:**
-A 2D real-time strategy game inspired by Age of Empires and Age of Empires II. It is implemented in PyGame (Python 3.10.0), with maximum size of 300 megabytes allowed for the game folder; the target resolution is 1366x768. It has isometric graphics, with use of 2D sprites rendered from 3D base (same as it were implemented for AoE/AoE2 grapihcs); the 3D models are stored as dev resources, and aren't included anywhere in the game itself.
+**Age of Conquests** is a 2D real-time strategy game inspired by Age of Empires and Age of Empires II. It is implemented in PyGame (Python 3.10.0), with maximum size of 300 megabytes allowed for the game folder; the target resolution is 1366x768. It has isometric graphics, with use of 2D sprites rendered from 3D base (same as it were implemented for AoE/AoE2 grapihcs); the 3D models are stored as dev resources, and aren't included anywhere in the game itself.
 
 The images from ./refs/aoc-ingame.rar are showing the ingame graphics; follow the design and the principles of visual assets based on those mock-up references. The ./refs/past-project.zip has the references for the overall approach to the visual design of the game, assets etc., stick to it while working on this game.
 
