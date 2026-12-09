@@ -1,9 +1,10 @@
 **Versions history and changelog:**
 
 v0.00.00.00.1: Graphics foundation (work in progress, pushed in small portions).
-- Texture lab (`dev/textures`): 13 PBR materials authored as seeded SVG vector art (paths, bezier strokes, Voronoi cells, feTurbulence filters), rasterised with resvg, then processed in numpy/scipy (normal, AO, roughness/ORM, height, painterly grade). SVG masters are kept in `dev/textures/svg`.
-- Blender/Cycles sprite pipeline (`dev/render`): 2:1 isometric orthographic camera, one shared lighting rig, colour + shadow + team-colour mask passes.
-- Rigged Stone Age villager (`dev/models/villager.py`): idle / walk / work animations.
+- Texture lab (`dev/textures`): 13 PBR materials authored as seeded SVG vector art (paths, bezier strokes, Voronoi cells, feTurbulence filters), rasterised with resvg, then processed in numpy/scipy (normal, AO, roughness/ORM, height, painterly grade). SVG masters are kept in `dev/textures/svg`, PBR sets in `dev/textures/pbr`.
+- Blender/Cycles sprite pipeline (`dev/render`): 2:1 isometric orthographic camera (96x48 tile), one shared lighting rig (sun upper-right, shadows to the lower left), separate colour / shadow / team-colour mask passes, packed into spritesheets (`assets/sprites`, `manifest.json`).
+- Rigged Stone Age villager (`dev/models/villager.py`): 8 directions, idle (8 f) / walk (12 f) / work (10 f) spritesheets, Blue player colours baked + player-colour mask.
+- Terrain tiles (`dev/terrain`, `assets/terrain`): lit grass and sand (16 variants each), animated water (8 frames x 16 variants).
 - Previews for dev reference are in `visual-preview/`.
 
 ---

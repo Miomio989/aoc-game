@@ -1,0 +1,56 @@
+{
+ "tile": {
+  "w": 96,
+  "h": 48
+ },
+ "projection": "2:1 dimetric, ortho 30deg elevation, 45deg azimuth, world->screen: sx=(x+y)*48, sy=(x-y)*24",
+ "dir_order": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "light": "sun from upper-right (north, 52deg elevation); shadows baked in separate *_shadow sheets (opacity 0.55)",
+ "team_color": "*_mask sheets: 255 = player-colour pixels (Blue player baked into colour sheets)",
+ "sprites": {
+  "villager": {
+   "frame": [
+    112,
+    112
+   ],
+   "anchor": [
+    56,
+    82
+   ],
+   "directions": 8,
+   "anims": {
+    "idle": {
+     "frames": 8,
+     "sheet": "villager_idle.png",
+     "shadow": "villager_idle_shadow.png",
+     "mask": "villager_idle_mask.png",
+     "fps": 5
+    },
+    "walk": {
+     "frames": 12,
+     "sheet": "villager_walk.png",
+     "shadow": "villager_walk_shadow.png",
+     "mask": "villager_walk_mask.png",
+     "fps": 14
+    },
+    "work": {
+     "frames": 10,
+     "sheet": "villager_work.png",
+     "shadow": "villager_work_shadow.png",
+     "mask": "villager_work_mask.png",
+     "fps": 10
+    }
+   },
+   "variants": {}
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "tile": [
+  96,
+  48
+ ],
+ "grass": {
+  "sheet": "grass.png",
+  "variants": 16,
+  "layout": "4x4 block"
+ },
+ "sand": {
+  "sheet": "sand.png",
+  "variants": 16,
+  "layout": "4x4 block"
+ },
+ "water": {
+  "sheet": "water.png",
+  "frames": 8,
+  "variants": 16,
+  "fps": 6,
+  "layout": "columns = frames, rows = variants"
+ },
+ "note": "Coast/transition tiles are not part of this graphics pass."
+}

@@ -20,9 +20,12 @@ ap.add_argument('--hero', type=float, default=0); ap.add_argument('--hero-dirs',
 ap.add_argument('--hero-frame', type=int, default=0); ap.add_argument('--save-blend', action='store_true')
 a = ap.parse_args()
 
-mod = importlib.import_module(a.asset.split(':')[0])
+if '.' in a.asset:   # e.g. props.palm -> module props, builder build_palm(variant)
+    _m, _f = a.asset.split('.'); mod = importlib.import_module(_m); builder = getattr(mod, 'build_' + _f)
+else:
+    mod = importlib.import_module(a.asset); builder = mod.build
 U.reset()
-A = mod.build(a.variant) if a.variant or 'variant' in mod.build.__code__.co_varnames else mod.build()
+A = builder(a.variant) if 'variant' in builder.__code__.co_varnames else builder()
 zoom = a.hero or 1.0
 if a.hero: U.PX_PER_UNIT *= zoom
 cw, ch = int(A.canvas[0] * zoom), int(A.canvas[1] * zoom)

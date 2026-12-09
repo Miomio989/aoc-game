@@ -173,11 +173,13 @@ def m_sand(rng):
     c = Canvas(base='#D9A46F', hbase=.5, rbase=.93)
     c.noise(.006, 5, 11, '#B2763F', .30, .95, gain=3.2, off=-1.15, op=.55)
     c.noise(.011, 4, 23, '#F3D29C', .75, .85, gain=3.0, off=-1.25, op=.55)
-    for _ in range(54):  # wind ripples
-        y0 = rng.uniform(0, N); pts = periodic_wave(rng, y0, rng.uniform(3, 9))
-        w = rng.uniform(2.5, 5.5)
-        c.path([(x, y + w * .9) for x, y in pts], stroke='#A66E3C', sw=w, h=.25, op=.38)
-        c.path(pts, stroke='#F1CC96', sw=w, h=.80, op=.55)
+    c.noise(.045, 3, 17, '#8A5A2E', .4, .95, gain=3.4, off=-1.5, op=.5)     # packed-earth speckle
+    c.noise(.07, 2, 19, '#FFE2B0', .7, .8, gain=3.4, off=-1.6, op=.45)
+    for _ in range(26):  # very soft wind ripples (kept subtle so the ground never reads as planks)
+        y0 = rng.uniform(0, N); pts = periodic_wave(rng, y0, rng.uniform(5, 14), ks=(1, 2, 3))
+        w = rng.uniform(1.5, 3.2)
+        c.path([(x, y + w * .9) for x, y in pts], stroke='#A66E3C', sw=w, h=.44, op=.14)
+        c.path(pts, stroke='#F1CC96', sw=w, h=.57, op=.2)
     pal = ['#9C7A58', '#B59168', '#7E6247', '#C8A47C', '#8A8579', '#6E5A47']
     for _ in range(170):  # pebbles
         x, y = rng.uniform(0, N), rng.uniform(0, N); rx = rng.uniform(2, 6.5); ry = rx * rng.uniform(.55, .9)
